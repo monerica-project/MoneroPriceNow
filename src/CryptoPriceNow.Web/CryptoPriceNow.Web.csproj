@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <!-- QR code generation for the Monero payment-invoice endpoint (pure-managed, no System.Drawing). -->
-    <PackageReference Include="QRCoder" Version="1.8.1" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
   </ItemGroup>
 
   <ItemGroup>
