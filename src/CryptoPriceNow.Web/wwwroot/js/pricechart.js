@@ -201,8 +201,20 @@
                         // Order tooltip rows by value so they match the lines' vertical
                         // position: Buy (highest) on top, Market in the middle, Sell (lowest) last.
                         itemSort: (a, b) => b.parsed.y - a.parsed.y,
+                        footerColor: COLOR_MARKET,
+                        footerFont: { family: FONT_MONO, size: 11, weight: 'normal' },
                         callbacks: {
-                            label: ctx => ` ${ctx.dataset.label}: ${PINFO.symbol}${fmtPrice(ctx.parsed.y)}${PINFO.suffix}`
+                            label: ctx => ` ${ctx.dataset.label}: ${PINFO.symbol}${fmtPrice(ctx.parsed.y)}${PINFO.suffix}`,
+                            // Spread at the hovered time, same formula as the price board:
+                            // (buy - sell) / buy. Shown even when a line is toggled off.
+                            footer: items => {
+                                if (!items.length) return '';
+                                const ds = items[0].chart.data.datasets;
+                                const i = items[0].dataIndex;
+                                const b = ds[0].data[i], s = ds[1].data[i];
+                                if (b == null || s == null || !(b > 0)) return '';
+                                return `Spread: ${((b - s) / b * 100).toFixed(2)}%`;
+                            }
                         }
                     }
                 },
