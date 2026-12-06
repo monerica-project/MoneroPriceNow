@@ -13,6 +13,7 @@ builder.Services.AddRazorPages();
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<CryptoPriceNow.Web.Support.FxRateService>();
+builder.Services.AddSingleton<CryptoPriceNow.Web.Support.MonericaDirectoryService>();
 
 // Registers exchange clients + options binding
 builder.Services.AddCryptoPriceNowServices(builder.Configuration);

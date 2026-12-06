@@ -2,6 +2,7 @@ using CryptoPriceNow.Data.Entities;
 using CryptoPriceNow.Data.Services;
 using CryptoPriceNow.Services;
 using CryptoPriceNow.Web.Models;
+using CryptoPriceNow.Web.Support;
 using ExchangeServices.Abstractions;
 using ExchangeServices.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -21,13 +22,16 @@ public sealed class ExchangeModel : PageModel
     private readonly IPriceService _prices;
     private readonly ExchangeDirectoryService _directory;
     private readonly IEnumerable<IExchangePriceApi> _apis;
+    private readonly MonericaDirectoryService _monerica;
 
     public ExchangeModel(
         IPriceService prices,
         ExchangeDirectoryService directory,
         IEnumerable<IExchangePriceApi> apis,
-        IOptions<PriceServiceOptions> priceOptions)
+        IOptions<PriceServiceOptions> priceOptions,
+        MonericaDirectoryService monerica)
     {
+        _monerica = monerica;
         _prices = prices;
         _directory = directory;
 
@@ -46,6 +50,12 @@ public sealed class ExchangeModel : PageModel
     public bool IsFiller { get; private set; }
 
     public string MonericaUrl => $"https://monerica.com/site/{Slug}";
+
+    /// <summary>The exchange's Monerica listing, when it has one and the directory file was readable.</summary>
+    public MonericaListing? Profile { get; private set; }
+
+    /// <summary>Questions and answers built from the listing (empty when there is no listing).</summary>
+    public IReadOnlyList<ExchangeFact> Facts { get; private set; } = Array.Empty<ExchangeFact>();
 
     /// <summary>Current prices for each pair this exchange quotes, in tab order.</summary>
     public List<PairPrice> Pairs { get; } = new();
@@ -82,6 +92,8 @@ public sealed class ExchangeModel : PageModel
     {
         Slug = (name ?? string.Empty).Trim().ToLowerInvariant();
 
+        Profile = await _monerica.FindAsync(Slug, ct);
+
         var exchange = await _directory.GetBySlugAsync(Slug, ct);
         if (exchange is null)
         {
@@ -104,6 +116,7 @@ public sealed class ExchangeModel : PageModel
                 IsActive = true,
             };
             IsFiller = true;
+            SetFacts();
             ViewData["Title"] = $"{api.SiteName} — Monero (XMR) Exchange | MoneroPriceNow";
             ViewData["Description"] =
                 $"{api.SiteName} is a Monero exchange in the MoneroPriceNow directory. See its full profile on Monerica.";
@@ -111,6 +124,7 @@ public sealed class ExchangeModel : PageModel
         }
 
         Exchange = exchange;
+        SetFacts();
 
         foreach (var pair in PairCatalog.All)
         {
@@ -145,6 +159,14 @@ public sealed class ExchangeModel : PageModel
             $"an interactive chart, and price history.";
 
         return Page();
+    }
+
+    private void SetFacts()
+    {
+        if (Profile is { InGoodStanding: true })
+        {
+            Facts = MonericaDirectoryService.Facts(Profile, Exchange.SiteName);
+        }
     }
 
     private static bool IsFloat(string? rateType)

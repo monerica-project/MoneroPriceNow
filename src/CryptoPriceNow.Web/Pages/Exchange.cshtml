@@ -55,6 +55,17 @@
     .ex-sponsor-note { margin:.1rem 0 1rem; padding:.5rem .8rem; border-left:3px solid var(--xmr-orange);
         background:rgba(242,104,34,.08); border-radius:4px; }
     .ex-sponsor-note #exSponsorTier { color:var(--text-muted,#8a7a6a); font-weight:400; }
+    .ex-about { margin-top:2rem; padding-top:1.2rem; border-top:1px solid var(--border,#2a2a2a); max-width:760px; }
+    .ex-about h2 { font-size:1.25rem; margin:0 0 .7rem; }
+    .ex-about h3 { font-size:1rem; margin:1.1rem 0 .3rem; }
+    .ex-about p { margin:0 0 .6rem; line-height:1.6; }
+    .ex-about-facts { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:.5rem .9rem; margin:.9rem 0 .4rem; }
+    .ex-about-facts div { border:1px solid var(--border,#2a2a2a); border-radius:4px; padding:.45rem .6rem; }
+    .ex-about-facts dt { font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted,#8a7a6a); }
+    .ex-about-facts dd { margin:.1rem 0 0; font-weight:600; }
+    .ex-about-src { font-size:.88rem; color:var(--text-muted,#8a7a6a); margin-top:1rem; }
+    .ex-about-src a, .ex-about-warn a { color:var(--xmr-orange); }
+    .ex-about-warn { border-left:3px solid #d9534f; padding:.5rem .8rem; }
 </style>
 
 <p class="ex-back"><a href="/">&larr; All Monero prices (home)</a></p>
@@ -239,6 +250,50 @@ else
     <script src="~/lib/chartjs/chart.umd.min.js" asp-append-version="true" defer></script>
     <script src="~/js/pricechart.js" asp-append-version="true" defer></script>
     <script src="~/js/exchangepage.js" asp-append-version="true" defer></script>
+}
+
+@if (Model.Profile is { } profile)
+{
+    <section class="ex-about" aria-labelledby="exAboutHead">
+        <h2 id="exAboutHead">About @ex.SiteName</h2>
+        @if (!profile.InGoodStanding)
+        {
+            <p class="ex-about-warn">
+                Monerica currently marks @ex.SiteName as <strong>@profile.Status</strong>.
+                Read <a href="@profile.ProfileUrl" target="_blank" rel="noopener">its Monerica profile</a> before using it.
+            </p>
+        }
+        else
+        {
+            @if (!string.IsNullOrWhiteSpace(profile.Description))
+            {
+                <p>@profile.Description</p>
+            }
+            <dl class="ex-about-facts">
+                <div><dt>Monerica status</dt><dd>@profile.Status</dd></div>
+                @if (!string.IsNullOrWhiteSpace(profile.KycPolicy)) { <div><dt>KYC policy</dt><dd>@profile.KycPolicy</dd></div> }
+                @if (!string.IsNullOrWhiteSpace(profile.Liquidity)) { <div><dt>Liquidity</dt><dd>@profile.Liquidity</dd></div> }
+                @if (!string.IsNullOrWhiteSpace(profile.Rates)) { <div><dt>Rates</dt><dd>@profile.Rates</dd></div> }
+                @if (!string.IsNullOrWhiteSpace(profile.JavaScript)) { <div><dt>JavaScript</dt><dd>@profile.JavaScript</dd></div> }
+                @if (profile.HasTorMirror) { <div><dt>Tor address</dt><dd>Yes</dd></div> }
+                @if (profile.Founded is { } founded) { <div><dt>Founded</dt><dd>@founded.ToString("MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</dd></div> }
+                @if (profile.Added is { } added) { <div><dt>On Monerica since</dt><dd>@added.ToString("MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</dd></div> }
+                @if (profile.Rating is double avg && profile.Reviews > 0)
+                {
+                    <div><dt>User rating</dt><dd>@avg.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) / 5 (@profile.Reviews @(profile.Reviews == 1 ? "review" : "reviews"))</dd></div>
+                }
+            </dl>
+            @foreach (var fact in Model.Facts)
+            {
+                <h3>@fact.Question</h3>
+                <p>@fact.Answer</p>
+            }
+            <p class="ex-about-src">
+                Details from <a href="@profile.ProfileUrl" target="_blank" rel="noopener">@ex.SiteName&#39;s Monerica profile</a>,
+                where you can also read and write reviews.
+            </p>
+        }
+    </section>
 }
 
 <p style="margin-top:1.6rem;">
