@@ -42,8 +42,8 @@
         th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
         th { color:var(--muted); font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:.03em; }
         td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-        tr.sponsor td { background:rgba(255,122,26,.09); }
-        tr.sponsor td:first-child { border-left:3px solid var(--orange); }
+        tr.is-paid td { background:rgba(255,122,26,.09); }
+        tr.is-paid td:first-child { border-left:3px solid var(--orange); }
         .badge { display:inline-block; font-size:.66rem; font-weight:800; text-transform:uppercase; letter-spacing:.03em; color:#111; background:var(--orange); border-radius:999px; padding:1px 7px; margin-left:6px; vertical-align:middle; }
         .grade { display:inline-block; min-width:1.7em; text-align:center; font-weight:800; border-radius:6px; padding:1px 7px; }
         .g-a { color:#0f1115; background:#39d353; }
@@ -114,7 +114,7 @@
                         var sp = Model.SponsorFor(r.SiteName);
                         var spread = Spread(r);
                         var pv = Privacy(r.PrivacyLevel);
-                        <tr class="@(sp != null ? "sponsor" : null)">
+                        <tr class="@(sp != null ? "is-paid" : null)">
                             <td>
                                 @if (sp != null && !string.IsNullOrWhiteSpace(sp.Link))
                                 {

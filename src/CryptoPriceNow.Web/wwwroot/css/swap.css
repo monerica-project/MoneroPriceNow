@@ -77,8 +77,8 @@ select.swap-ctrl { cursor: pointer; }
 .swap-get { font-weight: 800; color: var(--good, #3ecf8e); font-variant-numeric: tabular-nums; }
 .swap-best td { background: rgba(62,207,142,.06); }
 .swap-best .swap-ex-name::after { content: "★ best rate"; margin-left: 8px; font-size: .66rem; color: var(--good, #3ecf8e); font-weight: 700; }
-.swap-sponsor td { background: rgba(255,102,0,.07); }
-.swap-badge-sponsor { margin-left: 8px; font-size: .64rem; font-weight: 800; letter-spacing: .04em; color: #ff8c3a;
+.swap-backer td { background: rgba(255,102,0,.07); }
+.swap-badge-backer { margin-left: 8px; font-size: .64rem; font-weight: 800; letter-spacing: .04em; color: #ff8c3a;
     border: 1px solid rgba(255,102,0,.5); border-radius: 5px; padding: 1px 5px; }
 .privacy-badge { display: inline-block; min-width: 20px; padding: 1px 6px; border-radius: 5px; font-size: .78rem; font-weight: 800; text-align: center; }
 .privacy-A { background: rgba(62,207,142,.18); color: #3ecf8e; }

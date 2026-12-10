@@ -12,7 +12,7 @@
     const countEl = document.getElementById('countdownText');
     const tickTrack = document.getElementById('tickTrack');
     const sessionDeltaEl = document.getElementById('sessionDelta');
-    const sponsorBarTrack = document.getElementById('sponsorBarTrack');
+    const backerBarTrack = document.getElementById('backerBarTrack');
 
     const INTERVAL = 15_000;
     const CIRCUMF = 37.7;
@@ -88,7 +88,7 @@
 
             // Re-apply sponsor row highlighting to the already-rendered table.
             // The table was built from seed data before this fetch completed,
-            // so is-sponsor classes were missing on first paint.
+            // so is-paid classes were missing on first paint.
             bodyEl.querySelectorAll('tr[data-ex]').forEach(tr => {
                 const key = tr.dataset.ex;
                 const row = lastStats?.rows.find(r => r.exchange.trim().toLowerCase() === key);
@@ -117,8 +117,8 @@
 
     // -- Render sponsor cards ------------------------------------------------
     function renderSponsorSection() {
-        const section = document.getElementById('sponsorSection');
-        const tiersEl = document.getElementById('sponsorTiers');
+        const section = document.getElementById('backerSection');
+        const tiersEl = document.getElementById('backerTiers');
         if (!section || !tiersEl || !sponsorData.length) return;
 
         const groups = new Map();
@@ -155,7 +155,7 @@
                 const revLink = esc(s.reviewLink ?? '');
 
                 const ratingHtml = (rating != null && count > 0)
-                    ? `<div class="sponsor-card-rating">
+                    ? `<div class="backer-card-rating">
               ${starHtml(rating)}
               <span>${rating.toFixed(1)}</span>
               <a href="${revLink}" target="_blank" rel="noopener">(${count} review${count !== 1 ? 's' : ''})</a>
@@ -165,18 +165,18 @@
                 const expDate = new Date(s.expirationDate);
                 const expStr = expDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
-                return `<div class="sponsor-card">
-          <div class="sponsor-card-name"><a href="${link}" target="_blank" rel="noopener sponsored">${name}</a></div>
+                return `<div class="backer-card">
+          <div class="backer-card-name"><a href="${link}" target="_blank" rel="noopener sponsored">${name}</a></div>
           ${ratingHtml}
-          ${desc ? `<div class="sponsor-card-desc">${desc}</div>` : ''}
-          ${note ? `<div class="sponsor-card-note">${note}</div>` : ''}
-          <div class="sponsor-card-expiry">Sponsored until ${expStr}</div>
+          ${desc ? `<div class="backer-card-desc">${desc}</div>` : ''}
+          ${note ? `<div class="backer-card-note">${note}</div>` : ''}
+          <div class="backer-card-expiry">Sponsored until ${expStr}</div>
         </div>`;
             }).join('');
 
-            return `<div class="sponsor-tier">
-        <div class="sponsor-tier-label">${tierLabel(tierKey)}</div>
-        <div class="sponsor-grid">${cards}</div>
+            return `<div class="backer-tier">
+        <div class="backer-tier-label">${tierLabel(tierKey)}</div>
+        <div class="backer-grid">${cards}</div>
       </div>`;
         }).join('');
 
@@ -186,7 +186,7 @@
     // -- Rotating sponsor banner (top bar) -----------------------------------
     // Reuses sponsorData, which loadSponsors() has already sorted by tier then
     // expiration. Shows a fixed, spaced-out set of names (no scrolling).
-    // Each name fades + staggers in via the .sb-sponsor CSS animation, so both
+    // Each name fades + staggers in via the .sb-backer CSS animation, so both
     // the first paint and each rotation glide in instead of snapping. On
     // rotation the current set fades out as a block, then the next set staggers
     // in. Cadence ~60s.
@@ -209,27 +209,27 @@
 
     function bannerNameHtml(s) {
         const nm = esc(s.name ?? '');
-        const tierCls = 'sb-' + normName(s.sponsorshipType || 'other');
+        const tierCls = 'sb-' + normName(s.sponsorshipType || 'other').replace('sponsor', 'backer');
         const href = s.link ? esc(s.link) : null;
         return href
-            ? `<a class="sb-sponsor ${tierCls}" href="${href}" target="_blank" rel="noopener sponsored">${nm}</a>`
-            : `<span class="sb-sponsor ${tierCls}">${nm}</span>`;
+            ? `<a class="sb-backer ${tierCls}" href="${href}" target="_blank" rel="noopener sponsored">${nm}</a>`
+            : `<span class="sb-backer ${tierCls}">${nm}</span>`;
     }
 
     function renderBannerPage(i) {
-        if (!sponsorBarTrack || !bannerPages[i]) return;
+        if (!backerBarTrack || !bannerPages[i]) return;
         // Replacing innerHTML creates fresh nodes, so the CSS entrance
-        // animation on .sb-sponsor re-runs every time — staggered fade-in.
-        sponsorBarTrack.innerHTML = bannerPages[i].map(bannerNameHtml).join('');
+        // animation on .sb-backer re-runs every time — staggered fade-in.
+        backerBarTrack.innerHTML = bannerPages[i].map(bannerNameHtml).join('');
     }
 
     function startSponsorBanner() {
-        if (!sponsorBarTrack) return;
+        if (!backerBarTrack) return;
         clearInterval(bannerTid);
         bannerTid = null;
         bannerIdx = 0;
 
-        if (!sponsorData.length) { sponsorBarTrack.innerHTML = ''; return; }
+        if (!sponsorData.length) { backerBarTrack.innerHTML = ''; return; }
 
         // Main sponsors get their OWN banner pages first, so the FIRST cycle shown is always
         // main sponsors only — never padded out with category/subcategory tiers.
@@ -243,16 +243,16 @@
 
         bannerTid = setInterval(() => {
             // 1) fade the current set out as a block (CSS opacity transition)
-            sponsorBarTrack.classList.add('is-fading');
+            backerBarTrack.classList.add('is-fading');
             setTimeout(() => {
                 bannerIdx = (bannerIdx + 1) % bannerPages.length;
                 // 2) snap the track back to visible WITHOUT animating, so the
                 //    per-name stagger is what the eye follows on the way in
-                sponsorBarTrack.style.transition = 'none';
-                sponsorBarTrack.classList.remove('is-fading');
+                backerBarTrack.style.transition = 'none';
+                backerBarTrack.classList.remove('is-fading');
                 renderBannerPage(bannerIdx);            // new names stagger in
-                void sponsorBarTrack.offsetWidth;       // commit the reflow
-                sponsorBarTrack.style.transition = '';  // restore for next exit
+                void backerBarTrack.offsetWidth;       // commit the reflow
+                backerBarTrack.style.transition = '';  // restore for next exit
             }, BANNER_FADE_MS);
         }, BANNER_ROTATE_MS);
     }
@@ -604,8 +604,8 @@
     }
 
     function applySponsorClass(tr, siteName) {
-        if (isSponsor(siteName)) tr.classList.add('is-sponsor');
-        else tr.classList.remove('is-sponsor');
+        if (isSponsor(siteName)) tr.classList.add('is-paid');
+        else tr.classList.remove('is-paid');
     }
 
     function renderTable(rows, bestBuy, worstBuy, bestSell, worstSell) {
@@ -619,7 +619,7 @@
         if (tableFirstRender) {
             bodyEl.innerHTML = sorted.map(r => {
                 const key = r.exchange.trim().toLowerCase();
-                const sponsorCls = isSponsor(r.siteName) ? ' is-sponsor' : '';
+                const sponsorCls = isSponsor(r.siteName) ? ' is-paid' : '';
                 prev.set(key, { buy: r.buy, sell: r.sell });
                 const bT = (r.buy !== null && r.buy >= MINP) ? fmt(r.buy) : '--';
                 const sT = (r.sell !== null && r.sell >= MINP) ? fmt(r.sell) : '--';

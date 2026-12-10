@@ -42,9 +42,9 @@
         </div>
     </noscript>
 <!-- ── Sponsor bar ── -->
-    <div class="sponsor-bar">
+    <div class="backer-bar">
         <span class="sb-label">Sponsors</span>
-        <div class="sponsor-bar-track" id="sponsorBarTrack" aria-label="Sponsors"></div>
+        <div class="backer-bar-track" id="backerBarTrack" aria-label="Our sponsors"></div>
     </div>
 
     <!-- ── Page content ── -->
@@ -86,7 +86,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js" defer></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
     <!-- Sponsor bar on every page (the homepage script no longer renders it). -->
-    <script src="~/js/sponsorbar.js" asp-append-version="true" defer></script>
+    <script src="~/js/backerbar.js" asp-append-version="true" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

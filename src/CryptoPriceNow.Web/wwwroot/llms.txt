@@ -1,23 +1,56 @@
 # MoneroPriceNow
 
-> MoneroPriceNow shows the live Monero (XMR) price with the real buy and sell prices aggregated across exchanges — not just a single mid-market number. It covers XMR priced in USD, Bitcoin, and Ethereum, with interactive charts, price history, and on-chain network fees.
+> MoneroPriceNow shows the live Monero (XMR) price together with the real buy and sell prices quoted by dozens of no-KYC instant exchanges, not just one mid-market number. It covers XMR against USD (USDT), Bitcoin and Ethereum, with charts, price history, fixed-rate swap prices, fiat converters and a free public price API.
 
-MoneroPriceNow is a free, privacy-respecting, open-source Monero price tracker and part of the Monerica project. No account is required and there is no visitor tracking; the only ads are clearly-labeled sponsors.
+MoneroPriceNow (moneropricenow.com) is a free, open-source Monero price board from Monerica. No account is required. The headline price is the mid of live buy and sell quotes across the tracked exchanges; each exchange's own quotes, spreads and minimums are listed under it. A no-JavaScript version of the board is available for Tor Browser and script blockers.
 
-## Price pages
-- [Monero (XMR) price in USD](https://moneropricenow.com/): Live XMR/USD price, 24-hour change, interactive chart, all-time high, price history, and real exchange buy/sell prices.
-- [Monero to Bitcoin (XMR/BTC)](https://moneropricenow.com/xmr-btc): Live Monero price denominated in Bitcoin, with chart and history.
-- [Monero to Ethereum (XMR/ETH)](https://moneropricenow.com/xmr-eth): Live Monero price denominated in Ethereum, with chart and history.
+## Live prices
 
-## Network & data
-- [Network fees](https://moneropricenow.com/network): Current on-chain transaction fees for Monero, Bitcoin, and Ethereum.
-- Price API: https://moneropricenow.com/api/prices — JSON endpoint for live cross-exchange prices.
+- [Monero price in USD (XMR/USD)](https://moneropricenow.com/): live XMR/USD price, 24-hour change, chart, all-time high and real buy and sell prices across exchanges.
+- [Monero to Bitcoin (XMR/BTC)](https://moneropricenow.com/xmr-btc): live XMR/BTC rate, 24-hour change, chart and exchange buy and sell prices.
+- [Monero to Ethereum (XMR/ETH)](https://moneropricenow.com/xmr-eth): live XMR/ETH rate, 24-hour change, chart and exchange buy and sell prices.
+- [Fixed-rate XMR to USDT](https://moneropricenow.com/fixed): fixed-rate swap prices (rate locked when the swap starts); also [XMR to BTC](https://moneropricenow.com/fixed/xmr-btc) and [XMR to ETH](https://moneropricenow.com/fixed/xmr-eth).
+- [Swap rate comparison](https://moneropricenow.com/swap): enter an amount and compare live swap rates to or from XMR across every tracked exchange.
+- [No-JavaScript version](https://moneropricenow.com/nojs): the price board as plain HTML, for Tor Browser and script blockers.
+
+## Exchanges
+
+- [All tracked exchanges](https://moneropricenow.com/exchanges): every exchange MoneroPriceNow pulls live XMR prices from.
+- Each exchange has its own page at `https://moneropricenow.com/exchange/<name>` (for example [/exchange/alfacash](https://moneropricenow.com/exchange/alfacash)) with its XMR/USD, XMR/BTC and XMR/ETH buy and sell prices, chart and history.
+- [Listing requirements](https://moneropricenow.com/listing-requirements): what an exchange needs to be listed (a Monerica listing at least 180 days old, public API documentation and an affiliate program).
+
+## History and converters
+
+- [Monero price history](https://moneropricenow.com/history): XMR/USD today against 1, 7, 30 and 90 days ago, plus the closing price for each of the last 90 days.
+- [Monero Millionaire](https://moneropricenow.com/millionaire): how much XMR equals 1,000,000 USDT right now, and how that changed over the last day, week, month and 90 days.
+- [XMR to USD converter](https://moneropricenow.com/convert/xmr-to-usd): convert Monero to US dollars at the live price. Same page for [EUR](https://moneropricenow.com/convert/xmr-to-eur), [GBP](https://moneropricenow.com/convert/xmr-to-gbp), [CAD](https://moneropricenow.com/convert/xmr-to-cad), [AUD](https://moneropricenow.com/convert/xmr-to-aud), [CHF](https://moneropricenow.com/convert/xmr-to-chf), [JPY](https://moneropricenow.com/convert/xmr-to-jpy), [INR](https://moneropricenow.com/convert/xmr-to-inr), [BRL](https://moneropricenow.com/convert/xmr-to-brl) and [MXN](https://moneropricenow.com/convert/xmr-to-mxn).
+
+## Public price API
+
+Free, no API key, served from a CDN and refreshed about every 30 seconds. Responses send `Access-Control-Allow-Origin: *`, so browser apps can call them directly.
+
+- [API overview](https://api.moneropricenow.com/): list of endpoints with the latest values.
+- [XMR/USDT](https://api.moneropricenow.com/xmr-usdt.json): JSON `{"pair":"XMR/USDT","price":<number>,"published_utc":"<ISO 8601 UTC>","source":"moneropricenow.com"}`.
+- [XMR/BTC](https://api.moneropricenow.com/xmr-btc.json): same format, price in BTC per XMR.
+- [XMR/ETH](https://api.moneropricenow.com/xmr-eth.json): same format, price in ETH per XMR.
+- [Swap-rate statistics](https://api.moneropricenow.com/swap-rates.json): how far the typical instant-swap quote trails the best one over the last 30 days, per pair and per exchange (floating rates, refreshed every few hours).
+- `price` is the mid of live buy and sell quotes across exchanges; `published_utc` is when the file was last written.
+
+## Widget
+
+- [Price widget and badge](https://moneropricenow.com/widget): one line of HTML to show the live XMR price on another site, as an iframe card (`https://moneropricenow.com/embed/price`) or an SVG badge (`https://moneropricenow.com/badge/xmr-usd.svg`). No JavaScript, no tracking, no account.
 
 ## About
-- [About](https://moneropricenow.com/about): What the site is and how the prices are sourced.
-- [Sponsors](https://moneropricenow.com/sponsors): Sites that support MoneroPriceNow.
-- [Contact](https://moneropricenow.com/contact): How to get in touch.
-- [Privacy](https://moneropricenow.com/privacy): The site's privacy approach.
 
-## Related
-- [Monerica](https://monerica.com): Directory for the Monero circular economy.
+- [About](https://moneropricenow.com/about): what the site is, how the board is built and how it is funded.
+- [Monerica Network](https://moneropricenow.com/network): the Monerica Network of independent Monero sites that MoneroPriceNow belongs to.
+- [Sponsors](https://moneropricenow.com/sponsors): the sponsors that keep the site free.
+- [Contact](https://moneropricenow.com/contact): report a wrong price or missing exchange, or ask about the API or sponsorship.
+- [Privacy policy](https://moneropricenow.com/privacy): how the site handles visitor data.
+- [Source code](https://code.monerica.com/monerica-project/moneropricenow): the site is open source.
+- [Tor onion address](http://zfvfngarcjvw2xjlu23glxlp7hjfb5dkxxwi4yfuvlf34cihne3xmzad.onion): the same site as a Tor onion service.
+- [Monerica](https://monerica.com): directory of businesses and services that accept Monero.
+
+## Optional
+
+- [Sitemap](https://moneropricenow.com/sitemap.xml): every price, fixed-rate, exchange, converter and information page.

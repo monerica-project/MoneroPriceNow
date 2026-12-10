@@ -140,11 +140,11 @@
             });
             if (!match) return;
 
-            const badge = document.getElementById('exSponsorBadge');
-            const note = document.getElementById('exSponsorNote');
+            const badge = document.getElementById('exBackerBadge');
+            const note = document.getElementById('exBackerNote');
             if (badge) badge.hidden = false;
             if (note) note.hidden = false;
-            const tierEl = document.getElementById('exSponsorTier');
+            const tierEl = document.getElementById('exBackerTier');
             if (tierEl && match.sponsorshipType) {
                 tierEl.textContent = `(${String(match.sponsorshipType).replace(/([a-z])([A-Z])/g, '$1 $2')})`;
             }

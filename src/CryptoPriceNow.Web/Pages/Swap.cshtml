@@ -125,14 +125,14 @@
                         @foreach (var r in Model.Results)
                         {
                             var p = r.PrivacyLevel.HasValue ? char.ToUpperInvariant(r.PrivacyLevel.Value).ToString() : null;
-                            var rowClass = (isFirst ? "swap-best " : "") + (r.IsSponsor ? "swap-sponsor" : "");
+                            var rowClass = (isFirst ? "swap-best " : "") + (r.IsSponsor ? "swap-backer" : "");
                             var rel = r.IsSponsor ? "noopener" : "nofollow noopener sponsored";
                             <tr class="@rowClass.Trim()">
                                 <td>
                                     <a class="swap-ex-name" href="@r.ExchangeUrl" title="@r.SiteName prices &amp; chart">@r.SiteName</a>
                                     @if (r.IsSponsor)
                                     {
-                                        <span class="swap-badge-sponsor">★ SPONSOR</span>
+                                        <span class="swap-badge-backer">★ SPONSOR</span>
                                     }
                                 </td>
                                 <td class="swap-get">@Fmt(r.Receive, Model.ReceiveDecimals)</td>
@@ -277,14 +277,14 @@
                 arr.sort(function (a, b) { return b.receive - a.receive; });
                 var html = '';
                 arr.forEach(function (q, i) {
-                    var cls = (i === 0 ? 'swap-best ' : '') + (q.sponsor ? 'swap-sponsor' : '');
+                    var cls = (i === 0 ? 'swap-best ' : '') + (q.sponsor ? 'swap-backer' : '');
                     var p = q.privacy ? String(q.privacy).toUpperCase().charAt(0) : null;
                     var rel = q.sponsor ? 'noopener' : 'nofollow noopener sponsored';
                     var name = esc(q.name);
                     var priv = p ? '<span class="privacy-badge privacy-' + p + '" title="Privacy grade ' + p + '">' + p + '</span>' : '<span class="swap-muted">—</span>';
                     var href = safeHref(q.outHref);
                     var out = href ? '<a class="swap-out" href="' + esc(href) + '" target="_blank" rel="' + rel + '">Swap ↗</a>' : '';
-                    var badge = q.sponsor ? ' <span class="swap-badge-sponsor">★ SPONSOR</span>' : '';
+                    var badge = q.sponsor ? ' <span class="swap-badge-backer">★ SPONSOR</span>' : '';
                     html += '<tr class="' + cls.trim() + '">'
                         + '<td><a class="swap-ex-name" href="' + esc(q.exchangeUrl) + '" title="' + name + ' prices &amp; chart">' + name + '</a>' + badge + '</td>'
                         + '<td class="swap-get">' + fmt(q.receive, dec) + '</td>'
